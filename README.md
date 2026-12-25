@@ -180,3 +180,43 @@ Server: http://localhost:8080
 - No scheduled departure and arrival times
 - Automated tests pending
 
+
+## Advanced Database Setup
+
+The database contains four tables:
+
+- Airports: 7 airports with coordinates and timezone.
+- Airlines: 4 simulated airlines.
+- Flights: 13 original flight records.
+- ScheduledFlights: 24 simulated scheduled flights.
+
+### Database Initialization
+
+The database directory contains:
+
+- schema.sql: Table definitions, constraints and indexes.
+- seed.sql: Sample records.
+
+Import schema.sql first, followed by seed.sql,
+into a newly created empty MySQL database.
+
+### Scheduled Flight Features
+
+- Directed flight connections.
+- Multiple departure times.
+- Airline information.
+- Departure and arrival datetime.
+- Overnight flights.
+- SQL-based flight duration calculation.
+- SQL-based layover validation.
+- Composite indexes for schedule searches.
+
+The sample schedules use January 1-2, 2027,
+with all times interpreted as IST (Asia/Kolkata).
+
+The data is simulated and does not represent
+live airline schedules or fares.
+
+Schedule-aware Java route optimization is
+under development.
+

@@ -123,3 +123,60 @@ V represents airports and E represents flight connections.
 
 Note: Flight records are simulated project data,
 not real-time airline information.
+
+## AeroRoute V2 - Spring Boot Backend
+
+### Technologies
+- Java 25
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- MySQL
+- Maven
+- REST APIs
+
+### Features
+- Airport and flight information retrieval
+- Shortest distance using Dijkstra
+- Cheapest fare using Dijkstra
+- Minimum stops using BFS
+- Airport validation
+- Case-insensitive input
+- Structured JSON responses
+- Environment-based database credentials
+
+### REST API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/health | Application health |
+| GET | /api/airports | List airports |
+| GET | /api/flights | List flights |
+| GET | /api/routes/shortest | Minimum distance |
+| GET | /api/routes/cheapest | Minimum fare |
+| GET | /api/routes/min-stops | Minimum stops |
+
+Example request:
+
+    /api/routes/cheapest?source=DEL&destination=COK
+
+### Running the Application
+
+Configure the DB_PASSWORD environment variable.
+
+    mvn clean compile
+    mvn spring-boot:run
+
+Server: http://localhost:8080
+
+### Testing
+- 7 airport records verified
+- 13 flight records verified
+- 11 manual route API test cases passed
+
+### Current Limitations
+- Simulated flight data
+- Undirected flight network
+- No scheduled departure and arrival times
+- Automated tests pending
+

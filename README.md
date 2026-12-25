@@ -1,143 +1,125 @@
-# Flight Route Optimization System
+# AeroRoute - Flight Route Optimization System
 
-A Java-based flight route optimization application that retrieves airport and flight data from a MySQL database and finds the shortest-distance and cheapest routes using Dijkstra's algorithm.
+A Java-based flight route optimization system that retrieves
+airport and flight data from MySQL and calculates optimal
+routes using Dijkstra's algorithm.
 
 ## Features
 
-- Retrieves airport information from MySQL.
-- Retrieves flight connections, distances, and fares from MySQL.
-- Uses an adjacency list to represent the flight network.
-- Finds the shortest route based on distance.
-- Finds the cheapest route based on fare.
-- Uses Dijkstra's algorithm with a PriorityQueue.
-- Supports case-insensitive airport codes.
-- Handles invalid menu inputs and airport codes.
+- MySQL database integration using JDBC
+- Graph representation using adjacency lists
+- Shortest-distance route calculation
+- Cheapest-fare route calculation
+- Dijkstra's algorithm with PriorityQueue
+- Case-insensitive airport codes
+- Input validation
+- Environment-based database password configuration
+- Maven-based dependency management
 
-## Technologies Used
+## Technologies
 
-- Java
+- Java 25
+- Apache Maven
 - MySQL
-- JDBC (Java Database Connectivity)
-- Graphs and Adjacency Lists
-- Dijkstra's Algorithm
-- PriorityQueue
+- JDBC
 - Java Collections Framework
+- Graph Data Structures
+- Dijkstra's Algorithm
+- Git and GitHub
 
 ## Project Structure
 
 ```text
 FlightRouteOptimization/
-│
-├── FlightRouteOptimization.java
-├── DatabaseConnection.java
-├── AirportDAO.java
-├── FlightDAO.java
+├── pom.xml
 ├── README.md
 ├── .gitignore
-│
-└── lib/
-    └── mysql-connector-j-26.10.0.jar
+└── src/
+    ├── main/
+    │   ├── java/com/aeroroute/
+    │   │   ├── DatabaseConnection.java
+    │   │   ├── AirportDAO.java
+    │   │   ├── FlightDAO.java
+    │   │   └── FlightRouteOptimization.java
+    │   └── resources/
+    └── test/java/com/aeroroute/
 ```
 
-## Database Design
+## Database
 
-The project uses a MySQL database named `flight_route_db` with two tables:
+Database name: flight_route_db
 
-**Airports**
-- airport_code
-- airport_name
-- city
+Tables:
 
-**Flights**
-- flight_id
-- source
-- destination
-- distance
-- fare
+- Airports
+- Flights
 
-The Java application connects to MySQL using JDBC and retrieves the records through DAO classes.
-
-## Algorithms
-
-**Dijkstra's Shortest Path Algorithm**
-
-Finds the route with the minimum total distance between two airports.
-
-**Dijkstra's Cheapest Path Algorithm**
-
-Uses ticket fare as the edge weight to find the route with the minimum total fare.
-
-Both algorithms use a PriorityQueue to efficiently process the next airport with the lowest current cost.
-
-## Complexity
-
-Let V represent the number of airports and E represent the number of flight connections.
-
-- **Time Complexity:** O((V + E) log V)
-- **Space Complexity:** O(V + E)
+The current dataset contains 7 airports and 13 flight connections.
 
 ## Requirements
 
-- Java JDK
+- Java 25
+- Apache Maven
 - MySQL Server
-- MySQL Connector/J
-- VS Code or any Java IDE
+- Configured flight_route_db database
+- MySQL application user: flight_app
 
 ## How to Run
 
-### 1. Configure MySQL
+Configure the DB_PASSWORD environment variable.
 
-Create the database and tables, and insert airport and flight records.
-
-Configure the database connection in `DatabaseConnection.java`.
-
-### 2. Configure the database password
-
-Set the database password as an environment variable:
+Compile the project:
 
 ```bash
-export DB_PASSWORD='your_actual_database_password'
+mvn clean compile
 ```
 
-Replace the placeholder with your actual MySQL application-user password.
-
-### 3. Compile the Java files
+Test database connectivity:
 
 ```bash
-javac -cp ".:lib/mysql-connector-j-26.10.0.jar" DatabaseConnection.java AirportDAO.java FlightDAO.java FlightRouteOptimization.java
+mvn exec:exec -Dexec.executable=java '-Dexec.args=-cp %classpath com.aeroroute.DatabaseConnection'
 ```
 
-### 4. Run the application
+Run the application:
 
 ```bash
-java -cp ".:lib/mysql-connector-j-26.10.0.jar" FlightRouteOptimization
+mvn exec:exec -Dexec.executable=java '-Dexec.args=-cp %classpath com.aeroroute.FlightRouteOptimization'
 ```
 
-## Sample Output
+## Sample Result
 
-```text
-FLIGHT ROUTE OPTIMIZATION SYSTEM
+Source: DEL
+Destination: COK
 
-1. Display Airports
-2. Display Flight Routes
-3. Find Shortest Route
-4. Find Cheapest Route
-5. Exit
+Route: DEL -> BLR -> COK
 
-Shortest Route:
-DEL -> BLR -> COK
-Distance: 2230 km
+- Shortest distance: 2230 km
+- Cheapest fare: INR 9200
+- Number of flights: 2
+- Number of stops: 1
 
-Cheapest Route:
-DEL -> BLR -> COK
-Fare: Rs. 9200.00
-```
+## Algorithm Complexity
 
-*Note: Flight distances and fares are sample project data, not live airline information.*
+Time Complexity: O((V + E) log V) for a simple graph.
 
-## Future Enhancements
+Space Complexity: O(V + E).
 
-- Add airline and flight schedule information.
-- Support directed flight connections.
-- Develop a graphical user interface.
-- Integrate real-time flight information.
+V represents airports and E represents flight connections.
+
+## Planned Enhancements
+
+- Spring Boot backend
+- REST APIs
+- Directed flight network
+- Airline and flight schedules
+- Minimum-stop route calculation
+- Fastest route calculation
+- Layover validation
+- Alternative route recommendations
+- Interactive web interface
+- Flight route visualization
+- Automated testing
+- Deployment
+
+Note: Flight records are simulated project data,
+not real-time airline information.

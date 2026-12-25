@@ -13,3 +13,5 @@
 
 # MySQL Connector/J library
 lib/*.jar
+# Maven build files
+/target/
